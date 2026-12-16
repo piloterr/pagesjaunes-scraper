@@ -15,8 +15,8 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [PagesJaunes Page Info API](#pagesjaunes-page-info-api) | `/v2/pagesjaunes/page/info` | 1 | Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number. |
-| [PagesJaunes Search API](#pagesjaunes-search-api) | `/v2/pagesjaunes/search` | 1 | Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings. |
+| [PagesJaunes Page Info API](#pagesjaunes-page-info-api) | `/v2/pagesjaunes/page/info` | 100 | Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number. |
+| [PagesJaunes Search API](#pagesjaunes-search-api) | `/v2/pagesjaunes/search` | 100 | Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number.
 
-`GET | POST https://api.piloterr.com/v2/pagesjaunes/page/info` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/pagesjaunes/page/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -206,7 +206,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings.
 
-`GET | POST https://api.piloterr.com/v2/pagesjaunes/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/pagesjaunes/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -388,7 +388,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/pagesjaunes/page/info` **1**, `/v2/pagesjaunes/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/pagesjaunes/page/info` **100**, `/v2/pagesjaunes/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the PagesJaunes API return?
 
