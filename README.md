@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="PagesJaunes Scraper API by Piloterr – scrape PagesJaunes data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pagesjaunes-scraper"><img src="images/banner.png" alt="PagesJaunes Scraper API by Piloterr – scrape PagesJaunes data as JSON" width="100%"></a>
 </p>
 
 # PagesJaunes Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=pagesjaunes-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr PagesJaunes Scraper API** lets you extract public data from PagesJaunes as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **PagesJaunes Page Info API** — Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number.
-- **PagesJaunes Search API** — Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings.
+- **PagesJaunes Page Info API** — Get a French business profile from PagesJaunes by URL or ID: activity, address, phone, services, payment methods, websites and SIREN.
+- **PagesJaunes Search API** — Search the PagesJaunes directory from a results URL and get French businesses with activity, address, tags and ratings, page by page.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [PagesJaunes Page Info API](#pagesjaunes-page-info-api) | `/v2/pagesjaunes/page/info` | 100 | Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number. |
-| [PagesJaunes Search API](#pagesjaunes-search-api) | `/v2/pagesjaunes/search` | 100 | Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings. |
+| [PagesJaunes Page Info API](#pagesjaunes-page-info-api) | `/v2/pagesjaunes/page/info` | 100 | Get a French business profile from PagesJaunes by URL or ID |
+| [PagesJaunes Search API](#pagesjaunes-search-api) | `/v2/pagesjaunes/search` | 100 | Search the PagesJaunes directory from a results URL and get French businesses with activity, address, tags and ratings, page by page. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=pagesjaunes-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## PagesJaunes Page Info API
 
-Retrieve detailed business information from a PagesJaunes page, including contact details, opening hours, services, payment methods, and SIREN number.
+Get a French business profile from PagesJaunes by URL or ID: activity, address, phone, services, payment methods, websites and SIREN.
 
 `GET | POST https://api.piloterr.com/v2/pagesjaunes/page/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Retrieve detailed business information from a PagesJaunes page, including contac
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A PagesJaunes business page URL or business ID. |
+| `query` | string | ✅ | URL of a PagesJaunes business profile, or the ID found at the end of that URL. |
 
 ### Python example
 
@@ -96,12 +96,10 @@ type PagesjaunesPageInfo = {
     siren?: string;
     forme_juridique?: string;
     effectif_entreprise?: string;
+    autres_denominations?: string;
     creation_d_entreprise?: string;
   };
-  opening_hours?: {
-    day?: string;
-    hours?: string;
-  }[];
+  opening_hours?: unknown[];
   payment_methods?: string[];
 };
 
@@ -141,7 +139,7 @@ Example response from the API reference, abridged — real values depend on the 
   "name": "Agustin Mayo",
   "phone": "example",
   "address": "13 place Lafourcade 31400 Toulouse",
-  "activity": "Chirurgien-dentiste",
+  "activity": "Chirurgien-dentiste Centre dentaire",
   "services": [
     "détartrage dentaire",
     "radiologie dentaire"
@@ -158,20 +156,12 @@ Example response from the API reference, abridged — real values depend on the 
   ],
   "business_info": {
     "siren": "839625662",
-    "forme_juridique": "5785",
+    "forme_juridique": "Société d'exercice libéral par action simplifiée",
     "effectif_entreprise": "3 à 5 salariés",
+    "autres_denominations": "Chirurgien dentiste Agustin Mayo",
     "creation_d_entreprise": "2 janvier 2018"
   },
-  "opening_hours": [
-    {
-      "day": "Lundi",
-      "hours": "09h00 - 18h00"
-    },
-    {
-      "day": "Mardi",
-      "hours": "09h00 - 18h00"
-    }
-  ],
+  "opening_hours": [],
   "payment_methods": [
     "Espèces",
     "Visa"
@@ -183,28 +173,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `name` | string |  |
-| `phone` | string |  |
-| `address` | string |  |
-| `activity` | string |  |
-| `services` | string[] |  |
-| `websites[]` | object[] |  |
+| `url` | string | URL of the profile. |
+| `name` | string | Business name. |
+| `phone` | string | Business phone number. |
+| `address` | string | Postal address. |
+| `activity` | string | Activity or trade shown on the profile. |
+| `services` | string[] | Services offered by the business. |
+| `websites[]` | object[] | Website and social links, each with type and url. |
 | `websites[].url` | string |  |
 | `websites[].type` | string |  |
-| `business_info` | object |  |
+| `business_info` | object | Legal details such as siren, forme_juridique (legal form), creation_d_entreprise (creation date) and effectif_entreprise (headcount). |
 | `business_info.siren` | string |  |
 | `business_info.forme_juridique` | string |  |
 | `business_info.effectif_entreprise` | string |  |
+| `business_info.autres_denominations` | string |  |
 | `business_info.creation_d_entreprise` | string |  |
-| `opening_hours[]` | object[] |  |
-| `opening_hours[].day` | string |  |
-| `opening_hours[].hours` | string |  |
-| `payment_methods` | string[] |  |
+| `opening_hours` | any[] | Entries with day and hours. The list can be empty. |
+| `payment_methods` | string[] | Accepted payment methods. |
 
 ## PagesJaunes Search API
 
-Search PagesJaunes for French local businesses by category and location, returning paginated results with contact details and ratings.
+Search the PagesJaunes directory from a results URL and get French businesses with activity, address, tags and ratings, page by page.
 
 `GET | POST https://api.piloterr.com/v2/pagesjaunes/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -212,7 +201,7 @@ Search PagesJaunes for French local businesses by category and location, returni
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A valid PagesJaunes search URL. |
+| `query` | string | ✅ | Full URL of a PagesJaunes results page. quoiqui is what you look for, ou is the place, page selects the results page. Encode the whole URL in a GET request. |
 
 ### Python example
 
@@ -331,7 +320,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Businesses of the page: id, name, activity, address, tags and url, plus rating, reviews_count, image_url and description when shown. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -339,7 +328,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].address` | string |  |
 | `results[].activity` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | current page, total_pages, has_next_page, next page number when there is one, and other_pages. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.other_pages` | integer[] |  |
@@ -373,7 +362,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — PagesJaunes plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — PagesJaunes plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=pagesjaunes-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -389,7 +378,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/pagesjaunes/page/info` **100**, `/v2/pagesjaunes/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/pagesjaunes/page/info` **100**, `/v2/pagesjaunes/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=pagesjaunes-scraper) for plans.
 
 ### What data does the PagesJaunes API return?
 
@@ -428,20 +417,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=pagesjaunes-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=pagesjaunes-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pagesjaunes-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pagesjaunes-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>PagesJaunes is a trademark of its respective owner. This repository is not affiliated with or endorsed by PagesJaunes. Examples are released under the MIT license.</sub>
